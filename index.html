@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Bloom — Beyond the Period</title>
+<meta name="description" content="An interactive science-museum experience about menstrual health.">
+<meta name="theme-color" content="#7B1E3A">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+<!-- Preconnect to font hosts for faster first paint -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Skip link for keyboard/screen reader users -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- ===================== LOADING SCREEN ===================== -->
+<div id="loader" aria-hidden="true">
+  <svg class="loader-bloom" width="120" height="120" viewBox="0 0 120 120" fill="none">
+    <g id="loader-petals">
+      <ellipse class="petal" cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3"/>
+      <ellipse class="petal" cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" transform="rotate(60 60 60)"/>
+      <ellipse class="petal" cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" transform="rotate(120 60 60)"/>
+      <ellipse class="petal" cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" transform="rotate(180 60 60)"/>
+      <ellipse class="petal" cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" transform="rotate(240 60 60)"/>
+      <ellipse class="petal" cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" transform="rotate(300 60 60)"/>
+      <circle cx="60" cy="60" r="10" fill="#7B1E3A"/>
+    </g>
+  </svg>
+  <p class="loader-title">Bloom</p>
+  <p class="loader-subtitle">Beyond the Period</p>
+</div>
+
+<!-- ===================== SOUND TOGGLE ===================== -->
+<button id="sound-toggle" aria-pressed="false" aria-label="Toggle ambient sound">
+  <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i>
+</button>
+
+<!-- ===================== NAV ===================== -->
+<nav id="site-nav" aria-label="Primary">
+  <a href="#hero" class="nav-brand">Bloom</a>
+  <button id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div id="nav-links">
+    <a href="#anatomy" data-nav>Anatomy</a>
+    <a href="#cycle" data-nav>Cycle</a>
+    <a href="#globe" data-nav>World</a>
+    <a href="#products" data-nav>Products</a>
+    <a href="#normal" data-nav>Is This Normal?</a>
+    <a href="#quiz" data-nav>Quiz</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header id="hero">
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">A Science Fair Experience</p>
+    <h1 class="hero-title">Bloom<span>Beyond the Period</span></h1>
+    <p class="hero-subtitle">Discover menstrual health through interactive science, thoughtful design, and evidence-based learning.</p>
+    <a href="#anatomy" class="cta-button" id="start-exploring">
+      <span>Start Exploring</span>
+      <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+    </a>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main-content">
+
+<!-- ===================== SECTION 1: ANATOMY ===================== -->
+<section class="section" id="anatomy" aria-labelledby="anatomy-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">01 — Explore</p>
+    <h2 class="section-title" id="anatomy-title">Anatomy Explorer</h2>
+    <p class="section-desc">Tap any highlighted structure to learn what it does.</p>
+  </div>
+
+  <div class="anatomy-wrap reveal">
+    <div class="anatomy-figure">
+      <svg id="anatomy-svg" viewBox="0 0 400 420" role="img" aria-label="Diagram of the reproductive system">
+        <!-- populated / interactive via anatomy.js -->
+      </svg>
+      <button id="ovulation-btn" class="ghost-btn" type="button"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Play Ovulation Animation</button>
+    </div>
+    <div class="anatomy-panel" id="anatomy-panel" aria-live="polite">
+      <p class="panel-hint">Select a structure to begin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 2: CYCLE ===================== -->
+<section class="section alt" id="cycle" aria-labelledby="cycle-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">02 — Interactive</p>
+    <h2 class="section-title" id="cycle-title">The 28-Day Cycle</h2>
+    <p class="section-desc">Drag the marker through the month and watch the body respond.</p>
+  </div>
+
+  <div class="cycle-wrap reveal">
+    <div class="cycle-visual">
+      <svg id="cycle-svg" viewBox="0 0 340 340" role="img" aria-label="Menstrual cycle visualization"></svg>
+    </div>
+    <div class="cycle-info" aria-live="polite">
+      <div class="cycle-day-badge">Day <span id="cycle-day-num">1</span></div>
+      <h3 id="cycle-phase-name">Menstruation</h3>
+      <div class="cycle-grid">
+        <div><span class="label">Hormones</span><p id="cycle-hormones">—</p></div>
+        <div><span class="label">Common Symptoms</span><p id="cycle-symptoms">—</p></div>
+        <div><span class="label">Energy Level</span><div id="cycle-energy" class="energy-bar"><i></i></div></div>
+        <div><span class="label">Self-Care Suggestion</span><p id="cycle-selfcare">—</p></div>
+      </div>
+    </div>
+  </div>
+  <label class="sr-only" for="cycle-slider">Cycle day</label>
+  <input type="range" id="cycle-slider" min="1" max="28" value="1" step="1" aria-label="Cycle day slider">
+</section>
+
+<!-- ===================== SECTION 3: HORMONE LAB ===================== -->
+<section class="section" id="hormones" aria-labelledby="hormones-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">03 — Laboratory</p>
+    <h2 class="section-title" id="hormones-title">Hormone Lab</h2>
+    <p class="section-desc">Adjust estrogen and progesterone to see their effects.</p>
+  </div>
+  <div class="hormone-wrap reveal">
+    <div class="hormone-controls">
+      <div class="slider-group">
+        <label for="estrogen-slider"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Estrogen</label>
+        <input type="range" id="estrogen-slider" min="0" max="100" value="30">
+      </div>
+      <div class="slider-group">
+        <label for="progesterone-slider"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Progesterone</label>
+        <input type="range" id="progesterone-slider" min="0" max="100" value="10">
+      </div>
+      <p id="hormone-effect" class="hormone-effect-text" aria-live="polite"></p>
+    </div>
+    <div class="hormone-visual">
+      <svg id="hormone-svg" viewBox="0 0 300 260" role="img" aria-label="Hormone effect visualization"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4: GLOBE ===================== -->
+<section class="section alt" id="globe" aria-labelledby="globe-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">04 — Around the World</p>
+    <h2 class="section-title" id="globe-title">A Global Perspective</h2>
+    <p class="section-desc">Select a glowing point to reveal a menstrual health initiative. Drag to rotate.</p>
+  </div>
+  <div class="globe-wrap reveal">
+    <div id="globe-canvas-holder"></div>
+    <div class="globe-panel" id="globe-panel" aria-live="polite">
+      <p class="panel-hint">Tap a glowing point on the globe.</p>
+    </div>
+  </div>
+  <!-- Accessible fallback list, kept visually hidden but reachable by keyboard/screen readers -->
+  <div id="globe-list" class="sr-only-focusable"></div>
+</section>
+
+<!-- ===================== SECTION 5: PRODUCT EXPLORER ===================== -->
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">05 — Learn</p>
+    <h2 class="section-title" id="products-title">Menstrual Product Explorer</h2>
+    <p class="section-desc">Flip each card to compare how it works.</p>
+  </div>
+  <div class="product-grid reveal" id="product-grid"></div>
+</section>
+
+<!-- ===================== SECTION 6: PRODUCT FINDER ===================== -->
+<section class="section alt" id="finder" aria-labelledby="finder-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">06 — Find Yours</p>
+    <h2 class="section-title" id="finder-title">Product Finder</h2>
+    <p class="section-desc">Choose your situation for a suggestion.</p>
+  </div>
+  <div class="finder-wrap reveal">
+    <div class="finder-chips" id="finder-chips" role="group" aria-label="Situations"></div>
+    <div class="finder-result" id="finder-result" aria-live="polite">
+      <p class="panel-hint">Choose a situation above.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 7: BUILD YOUR KIT ===================== -->
+<section class="section" id="kit" aria-labelledby="kit-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">07 — Activity</p>
+    <h2 class="section-title" id="kit-title">Build Your Period Kit</h2>
+    <p class="section-desc">Drag the essentials into the pouch, or tap them on touch devices.</p>
+  </div>
+  <div class="kit-wrap reveal">
+    <div class="kit-items" id="kit-items" role="group" aria-label="Kit items"></div>
+    <div class="kit-pouch" id="kit-pouch" aria-live="polite">
+      <i class="fa-solid fa-bag-shopping pouch-icon" aria-hidden="true"></i>
+      <p>Drop items here</p>
+      <div class="kit-progress"><span id="kit-count">0</span>/<span id="kit-total">6</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 8: IS THIS NORMAL ===================== -->
+<section class="section alt" id="normal" aria-labelledby="normal-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">08 — Reassurance</p>
+    <h2 class="section-title" id="normal-title">Is This Normal?</h2>
+    <p class="section-desc">Tap a symptom to understand it better.</p>
+  </div>
+  <div class="symptom-grid reveal" id="symptom-grid"></div>
+</section>
+
+<!-- ===================== SECTION 9: SELF-CARE FLOWER ===================== -->
+<section class="section" id="selfcare" aria-labelledby="selfcare-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">09 — Care</p>
+    <h2 class="section-title" id="selfcare-title">The Self-Care Flower</h2>
+    <p class="section-desc">Touch a petal for a gentle tip.</p>
+  </div>
+  <div class="flower-wrap reveal">
+    <svg id="selfcare-svg" viewBox="0 0 360 360" role="img" aria-label="Interactive self-care flower"></svg>
+    <div class="flower-tip" id="flower-tip" aria-live="polite"><p class="panel-hint">Touch a petal above.</p></div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 10: MYTH VS FACT ===================== -->
+<section class="section alt" id="mythfact" aria-labelledby="mythfact-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">10 — Fact Check</p>
+    <h2 class="section-title" id="mythfact-title">Myth vs. Fact</h2>
+    <p class="section-desc">Flip the card, or generate a random myth.</p>
+  </div>
+  <div class="mythfact-wrap reveal">
+    <button class="flip-card" id="myth-card" type="button" aria-pressed="false">
+      <div class="flip-card-inner">
+        <div class="flip-face front"><span class="tag">Myth</span><p id="myth-text"></p><span class="flip-hint">Tap to reveal the fact</span></div>
+        <div class="flip-face back"><span class="tag fact">Fact</span><p id="fact-text"></p><p id="fact-explain" class="explain"></p></div>
+      </div>
+    </button>
+    <button id="myth-random" class="ghost-btn" type="button"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Random Myth</button>
+  </div>
+</section>
+
+<!-- ===================== SECTION 11: DID YOU KNOW ===================== -->
+<section class="section" id="didyouknow" aria-labelledby="dyk-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">11 — Curiosities</p>
+    <h2 class="section-title" id="dyk-title">Did You Know?</h2>
+    <p class="section-desc">Swipe through quick facts.</p>
+  </div>
+  <div class="fact-carousel reveal">
+    <button class="carousel-arrow left" id="fact-prev" aria-label="Previous fact" type="button"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <div class="fact-card" id="fact-card" aria-live="polite"><p id="fact-card-text"></p></div>
+    <button class="carousel-arrow right" id="fact-next" aria-label="Next fact" type="button"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
+  <div class="fact-dots" id="fact-dots"></div>
+</section>
+
+<!-- ===================== SECTION 12: MICROSCOPE ===================== -->
+<section class="section alt" id="microscope" aria-labelledby="microscope-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">12 — Zoom In</p>
+    <h2 class="section-title" id="microscope-title">Microscope Mode</h2>
+    <p class="section-desc">Zoom in to see what menstrual fluid is made of.</p>
+  </div>
+  <div class="microscope-wrap reveal">
+    <div class="microscope-lens" id="microscope-lens">
+      <div class="microscope-field" id="microscope-field"></div>
+    </div>
+    <div class="microscope-tabs" id="microscope-tabs" role="tablist" aria-label="Microscope specimens"></div>
+    <div class="microscope-desc" id="microscope-desc" aria-live="polite"></div>
+    <label class="sr-only" for="zoom-slider">Zoom level</label>
+    <input type="range" id="zoom-slider" min="1" max="3" value="1" step="1" aria-label="Zoom level">
+  </div>
+</section>
+
+<!-- ===================== SECTION 13: GLOSSARY ===================== -->
+<section class="section" id="glossary" aria-labelledby="glossary-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">13 — Vocabulary</p>
+    <h2 class="section-title" id="glossary-title">Mini Glossary</h2>
+    <p class="section-desc">Tap a term for its definition.</p>
+  </div>
+  <div class="glossary-grid reveal" id="glossary-grid"></div>
+</section>
+
+<!-- ===================== SECTION 14: BEYOND THE PERIOD ===================== -->
+<section class="section alt" id="beyond" aria-labelledby="beyond-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">14 — Deeper Understanding</p>
+    <h2 class="section-title" id="beyond-title">Beyond the Period</h2>
+    <p class="section-desc">Conditions worth knowing about.</p>
+  </div>
+  <div class="accordion reveal" id="beyond-accordion"></div>
+</section>
+
+<!-- ===================== SECTION 15: FAQ ===================== -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">15 — Questions</p>
+    <h2 class="section-title" id="faq-title">Frequently Asked</h2>
+  </div>
+  <div class="accordion reveal" id="faq-accordion"></div>
+</section>
+
+<!-- ===================== SECTION 16: QUIZ ===================== -->
+<section class="section alt" id="quiz" aria-labelledby="quiz-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">16 — Test Yourself</p>
+    <h2 class="section-title" id="quiz-title">Interactive Quiz</h2>
+  </div>
+  <div class="quiz-wrap reveal" id="quiz-wrap">
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-progress-bar"></div></div>
+    <div id="quiz-body" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===================== RESOURCES ===================== -->
+<section class="section" id="resources" aria-labelledby="resources-title">
+  <div class="section-head reveal">
+    <p class="section-eyebrow">Learn More</p>
+    <h2 class="section-title" id="resources-title">Resources</h2>
+  </div>
+  <div class="resource-cards reveal">
+    <a class="resource-card" href="https://www.who.int/health-topics/menstrual-health" target="_blank" rel="noopener"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>WHO</span></a>
+    <a class="resource-card" href="https://www.unicef.org/wash/menstrual-hygiene" target="_blank" rel="noopener"><i class="fa-solid fa-child-reaching" aria-hidden="true"></i><span>UNICEF</span></a>
+    <a class="resource-card" href="https://www.unfpa.org/menstruation" target="_blank" rel="noopener"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><span>UNFPA</span></a>
+    <a class="resource-card" href="https://www.youtube.com/results?search_query=menstrual+health+education" target="_blank" rel="noopener"><i class="fa-solid fa-video" aria-hidden="true"></i><span>Educational Videos</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FINAL SECTION ===================== -->
+<footer id="final">
+  <div class="final-inner reveal">
+    <p class="final-line">Knowledge grows with every question.</p>
+    <p class="final-line">Understanding begins with curiosity.</p>
+    <p class="final-line strong">Keep learning. Keep blooming.</p>
+    <svg class="final-flower" width="70" height="70" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <ellipse cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" opacity="0.85"/>
+      <ellipse cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" opacity="0.85" transform="rotate(72 60 60)"/>
+      <ellipse cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" opacity="0.85" transform="rotate(144 60 60)"/>
+      <ellipse cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" opacity="0.85" transform="rotate(216 60 60)"/>
+      <ellipse cx="60" cy="34" rx="13" ry="26" fill="#EFA6C3" opacity="0.85" transform="rotate(288 60 60)"/>
+      <circle cx="60" cy="60" r="9" fill="#7B1E3A"/>
+    </svg>
+    <p class="footer-note">Built as an educational science-fair project. Not a substitute for medical advice — always talk to a doctor or trusted adult with health questions.</p>
+  </div>
+</footer>
+
+<!-- ===================== LIBRARIES (loaded from CDN, site works without them via fallbacks in code) ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- ===================== APP SCRIPTS (data first, feature modules after) ===================== -->
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+<script src="js/anatomy.js"></script>
+<script src="js/cycle.js"></script>
+<script src="js/hormone.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/products.js"></script>
+<script src="js/finder.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/symptoms.js"></script>
+<script src="js/selfcare.js"></script>
+<script src="js/mythfact.js"></script>
+<script src="js/facts.js"></script>
+<script src="js/microscope.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/accordions.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
